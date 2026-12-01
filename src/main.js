@@ -69,7 +69,33 @@ document.addEventListener('DOMContentLoaded', () => {
   initModals();
   initNavigation();
   initQuoteForm();
+  initHero3D();
 });
+
+// ============================================================================
+// 0. HERO 3D GARDEN (Three.js — lazy loaded, graceful fallback to photo)
+// ============================================================================
+function initHero3D() {
+  const hero = document.getElementById('home');
+  const mount = document.getElementById('hero-3d');
+  if (!hero || !mount) return;
+
+  const start = async () => {
+    try {
+      const { initGarden3D } = await import('./garden3d.js');
+      const dispose = initGarden3D({ hero, mount });
+      if (dispose) hero.classList.add('hero-3d-on');
+    } catch (err) {
+      console.warn('[hero-3d] disabled:', err);
+    }
+  };
+
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(start, { timeout: 1500 });
+  } else {
+    setTimeout(start, 300);
+  }
+}
 
 // ============================================================================
 // 1. RENDER WORK STEPS (About Us - Fresh Light Luxury)
