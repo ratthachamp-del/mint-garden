@@ -22,9 +22,11 @@
   --color-text-body: #4A5D52;
   --color-text-muted: #758A7E;
 
-  --font-sans: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: 'Noto Serif Thai', Georgia, Cambria, serif;
-  --font-luxury: 'Cinzel', serif;
+  /* ใช้ Anuphan ตัวเดียวทั้งเว็บ (ฟอนต์ไทยแบบมีหัว อ่านง่าย ดูเป็นมืออาชีพ)
+     คงชื่อ --font-serif / --font-luxury ไว้เพื่อให้คลาสเดิมใน HTML ยังใช้ได้ แต่ชี้มาที่ฟอนต์เดียวกัน */
+  --font-sans: 'Anuphan', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: var(--font-sans);
+  --font-luxury: var(--font-sans);
 }
 
 /* ==========================================================================
