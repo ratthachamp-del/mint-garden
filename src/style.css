@@ -22,9 +22,11 @@
   --color-text-body: #4A5D52;
   --color-text-muted: #758A7E;
 
-  --font-sans: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: 'Noto Serif Thai', Georgia, Cambria, serif;
-  --font-luxury: 'Cinzel', serif;
+  /* ใช้ Anuphan ตัวเดียวทั้งเว็บ (ฟอนต์ไทยแบบมีหัว อ่านง่าย ดูเป็นมืออาชีพ)
+     คงชื่อ --font-serif / --font-luxury ไว้เพื่อให้คลาสเดิมใน HTML ยังใช้ได้ แต่ชี้มาที่ฟอนต์เดียวกัน */
+  --font-sans: 'Anuphan', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: var(--font-sans);
+  --font-luxury: var(--font-sans);
 }
 
 /* ==========================================================================
@@ -454,6 +456,41 @@ body {
 .hero-fade-4 { animation-delay: 440ms; }
 .hero-fade-5 { animation-delay: 560ms; }
 .hero-fade-6 { animation-delay: 680ms; }
+
+/* ── 3D Garden Scene (hero) ── */
+#hero-3d {
+  opacity: calc(var(--hero3d-max, 1) * var(--hero3d-fade, 1) * var(--hero3d-intro, 0));
+  will-change: opacity;
+}
+
+/* เมื่อฉาก 3D พร้อม: ซ่อนรูปถ่าย ใช้พื้นหลังไล่เฉดมินต์แทน */
+.hero-3d-on {
+  background: radial-gradient(ellipse at 68% 42%, #ffffff 0%, #EAF6EA 48%, #F7FBF5 100%);
+}
+.hero-3d-on .hero-bg-container {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+/* การ์ดด้านขวา: ย่อและย้ายลงล่าง เพื่อให้เกาะสวน 3D ลอยโล่งอยู่ด้านบน */
+.hero-3d-on .hero-cards {
+  align-self: end;
+  gap: 0.6rem;
+}
+.hero-3d-on .hero-glass-feature-card {
+  background: rgba(255, 255, 255, 0.82);
+  padding: 0.7rem 1rem;
+}
+.hero-3d-on .hero-glass-feature-card p {
+  display: none;
+}
+
+/* จอเล็ก/แท็บเล็ต: ฉากอยู่หลังข้อความ ลดความเข้มให้อ่านง่าย */
+@media (max-width: 1023px) {
+  #hero-3d { --hero3d-max: 0.45; }
+}
+@media (max-width: 640px) {
+  #hero-3d { --hero3d-max: 0.32; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .hero-bg-img,

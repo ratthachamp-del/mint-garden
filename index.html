@@ -33,10 +33,7 @@
     <!-- Preload Hero LCP Image -->
     <link rel="preload" as="image" href="/hero_luxury_garden.jpg" fetchpriority="high" />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Serif+Thai:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- ฟอนต์ Anuphan ติดตั้งในโปรเจกต์ (self-hosted) ผ่าน src/main.js — ไม่ต้องโหลดจาก Google Fonts -->
 
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
@@ -178,6 +175,9 @@
           <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(247,251,245,0.4)_100%)]"></div>
         </div>
 
+        <!-- ── 3D Garden Scene (Three.js, โหลดแบบ lazy — ถ้าไม่รองรับ WebGL จะใช้รูปพื้นหลังเดิม) ── -->
+        <div id="hero-3d" class="absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
+
         <!-- ── Main Content Container ── -->
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-16 md:py-32 flex flex-col justify-center min-h-[100dvh]">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -284,7 +284,7 @@
             </div>
 
             <!-- ── Right Column: Sansiri/SCG Style Floating Highlights (4 cols) ── -->
-            <div class="lg:col-span-4 hidden lg:flex flex-col gap-4">
+            <div class="hero-cards lg:col-span-4 hidden lg:flex flex-col gap-4">
               <!-- Premium Feature Card 1 -->
               <div class="hero-glass-feature-card p-5 rounded-2xl bg-white/90 border border-[#81C784]/30 backdrop-blur-xl shadow-md hover:shadow-xl hover:border-[#4CAF50] transition-all duration-300 group">
                 <div class="flex items-center gap-4">
