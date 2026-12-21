@@ -31,7 +31,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%232e7d32' d='M16 2C8 6 4 14 6 22c2 8 10 9 10 9s8-1 10-9c2-8-2-16-10-20z'/><path fill='%2381c784' d='M16 8v16c-3-2-5-6-5-10 0-3 2-5 5-6z'/></svg>" />
 
     <!-- Preload Hero LCP Image -->
-    <link rel="preload" as="image" href="/hero_luxury_garden.jpg" fetchpriority="high" />
+    <!-- รูป hero เดิมโหลดเฉพาะตอนที่อุปกรณ์ไม่รองรับ 3D (ดู initHero3D ใน src/main.js) -->
 
     <!-- ฟอนต์ Anuphan ติดตั้งในโปรเจกต์ (self-hosted) ผ่าน src/main.js — ไม่ต้องโหลดจาก Google Fonts -->
 
@@ -154,15 +154,13 @@
       <section
         id="home"
         aria-label="Hero — Luxury Landscape & Garden Design by Mint Supatida"
-        class="hero-luxury relative min-h-screen min-h-[100dvh] w-full flex items-center justify-center overflow-hidden bg-[#F7FBF5]"
+        class="hero-luxury hero-3d-on relative min-h-screen min-h-[100dvh] w-full flex items-center justify-center overflow-hidden bg-[#F7FBF5]"
       >
         <!-- ── Ultra-Luxury High-Res Background Image with Soft Light Overlays ── -->
         <div class="hero-bg-container absolute inset-0 z-0 overflow-hidden">
           <img
-            src="/hero_luxury_garden.jpg"
+            data-src="/hero_luxury_garden.jpg"
             alt="Modern tropical landscape garden in front of luxury architectural residence by Mint Supatida"
-            fetchpriority="high"
-            loading="eager"
             decoding="async"
             class="hero-bg-img w-full h-full object-cover object-center scale-105 will-change-transform"
           />
