@@ -85,21 +85,24 @@ function initHero3D() {
   const mount = document.getElementById('hero-3d');
   if (!hero || !mount) return;
 
-  const start = async () => {
+  // หน้าเว็บเริ่มต้นเป็นดีไซน์ใหม่ (คลาส hero-3d-on ใส่ไว้ใน HTML แล้ว)
+  // ถ้า 3D ใช้ไม่ได้ จึงค่อยถอยกลับไปใช้รูปถ่ายเดิม
+  const fallbackToPhoto = () => {
+    hero.classList.remove('hero-3d-on');
+    const img = hero.querySelector('.hero-bg-img[data-src]');
+    if (img) img.src = img.dataset.src;
+  };
+
+  (async () => {
     try {
       const { initGarden3D } = await import('./garden3d.js');
       const dispose = initGarden3D({ hero, mount });
-      if (dispose) hero.classList.add('hero-3d-on');
+      if (!dispose) fallbackToPhoto();
     } catch (err) {
       console.warn('[hero-3d] disabled:', err);
+      fallbackToPhoto();
     }
-  };
-
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(start, { timeout: 1500 });
-  } else {
-    setTimeout(start, 300);
-  }
+  })();
 }
 
 // ============================================================================
