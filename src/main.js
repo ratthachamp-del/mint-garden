@@ -75,6 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initQuoteForm();
   initHero3D();
+  initBeforeAfter();
 });
 
 // ============================================================================
@@ -103,6 +104,36 @@ function initHero3D() {
       fallbackToPhoto();
     }
   })();
+}
+
+// ============================================================================
+// Before / After slider (ใช้ซ้ำได้: ใส่ data-before-after และ input.ba-range)
+// ============================================================================
+function initBeforeAfter() {
+  document.querySelectorAll('[data-before-after]').forEach((el) => {
+    const range = el.querySelector('.ba-range');
+    if (!range) return;
+    const set = (v) => el.style.setProperty('--pos', `${v}%`);
+    range.addEventListener('input', () => {
+      el.classList.remove('is-intro');
+      el.classList.add('is-used');
+      set(range.value);
+    });
+
+    // เปิดมาครั้งแรก: ค่อย ๆ เลื่อนจาก "ก่อน" มาจุดกึ่งกลาง ให้ผู้ชมรู้ว่าลากได้
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    set(8);
+    range.value = 8;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      if (el.classList.contains('is-used')) return;
+      el.classList.add('is-intro');
+      requestAnimationFrame(() => { set(50); range.value = 50; });
+    }, { threshold: 0.5 });
+    io.observe(el);
+  });
 }
 
 // ============================================================================
