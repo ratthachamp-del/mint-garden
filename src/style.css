@@ -468,6 +468,45 @@ body {
 @media (min-width: 1024px) { .site-container { padding-inline: 2.5rem; } }
 @media (min-width: 1536px) { .site-container { padding-inline: 4rem; } }
 
+/* ── Before / After slider (ส่วนเกี่ยวกับเรา) ── */
+.ba { touch-action: pan-y; cursor: ew-resize; }
+.ba-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba-handle {
+  position: absolute; top: 0; bottom: 0; left: var(--pos);
+  width: 2px; margin-left: -1px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(28, 45, 34, 0.12), 0 0 12px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.ba-knob {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 3rem; height: 3rem; border-radius: 9999px; background: #fff; color: #2E7D32;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(28, 45, 34, 0.28);
+}
+.ba-tag {
+  position: absolute; top: 0.9rem; padding: 0.25rem 0.8rem; border-radius: 9999px;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; color: #fff;
+  background: rgba(28, 45, 34, 0.68); backdrop-filter: blur(4px); pointer-events: none;
+}
+.ba-tag-before { left: 0.9rem; }
+.ba-tag-after { right: 0.9rem; background: rgba(46, 125, 50, 0.85); }
+.ba-hint {
+  position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%);
+  padding: 0.4rem 1rem; border-radius: 9999px; background: rgba(255, 255, 255, 0.92);
+  color: #1C2D22; font-size: 0.8rem; font-weight: 500; white-space: nowrap; pointer-events: none;
+  box-shadow: 0 4px 14px rgba(28, 45, 34, 0.18); transition: opacity 0.4s ease;
+}
+.ba.is-used .ba-hint { opacity: 0; }
+/* input range โปร่งใสคลุมทั้งภาพ: รับการลาก/สัมผัส/คีย์บอร์ดให้ทั้งหมด */
+.ba-range {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none;
+}
+.ba:has(.ba-range:focus-visible) { outline: 3px solid #4CAF50; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ba.is-intro .ba-before, .ba.is-intro .ba-handle { transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
 /* ── 3D Garden Scene (hero) ── */
 #hero-3d {
   opacity: calc(var(--hero3d-max, 1) * var(--hero3d-fade, 1) * var(--hero3d-intro, 0));
