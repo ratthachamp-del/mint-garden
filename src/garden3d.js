@@ -103,6 +103,9 @@ export function initGarden3D({ hero, mount }) {
   canvas.style.cssText = 'display:block;width:100%;height:100%;';
   canvas.setAttribute('aria-hidden', 'true');
   mount.appendChild(canvas);
+  // ถ้าเบราว์เซอร์ทำ WebGL หลุด (context lost) ให้กู้คืนเอง ไม่ทิ้งให้ว่าง
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); });
+  canvas.addEventListener('webglcontextrestored', () => { try { renderer.resetState(); } catch (e) { /* ignore */ } });
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 60);

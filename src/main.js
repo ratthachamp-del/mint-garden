@@ -88,14 +88,18 @@ function initHero3D() {
 
   // หน้าเว็บเป็นดีไซน์ใหม่เสมอ (คลาส hero-3d-on ใส่ไว้ใน HTML แล้ว)
   // ถ้า 3D ใช้ไม่ได้ ก็ยังคงดีไซน์ใหม่ไว้ (พื้นหลังไล่สีเขียว) ไม่ย้อนกลับไปใช้รูปถ่ายเดิม
-  const load = async (retry = true) => {
+  const load = async (tries = 3) => {
     try {
       const { initGarden3D } = await import('./garden3d.js');
       const dispose = initGarden3D({ hero, mount });
-      if (!dispose) console.warn('[hero-3d] WebGL ไม่พร้อมใช้งานบนเครื่องนี้');
+      if (!dispose) {
+        console.warn('[hero-3d] WebGL ไม่พร้อมใช้งานบนเครื่องนี้');
+        if (tries > 1) setTimeout(() => load(tries - 1), 2000);
+      }
     } catch (err) {
       console.warn('[hero-3d] โหลดไม่สำเร็จ:', err);
-      if (retry) setTimeout(() => load(false), 1500);
+      mount.replaceChildren();
+      if (tries > 1) setTimeout(() => load(tries - 1), 1500);
     }
   };
   load();
