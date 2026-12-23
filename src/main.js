@@ -86,24 +86,19 @@ function initHero3D() {
   const mount = document.getElementById('hero-3d');
   if (!hero || !mount) return;
 
-  // หน้าเว็บเริ่มต้นเป็นดีไซน์ใหม่ (คลาส hero-3d-on ใส่ไว้ใน HTML แล้ว)
-  // ถ้า 3D ใช้ไม่ได้ จึงค่อยถอยกลับไปใช้รูปถ่ายเดิม
-  const fallbackToPhoto = () => {
-    hero.classList.remove('hero-3d-on');
-    const img = hero.querySelector('.hero-bg-img[data-src]');
-    if (img) img.src = img.dataset.src;
-  };
-
-  (async () => {
+  // หน้าเว็บเป็นดีไซน์ใหม่เสมอ (คลาส hero-3d-on ใส่ไว้ใน HTML แล้ว)
+  // ถ้า 3D ใช้ไม่ได้ ก็ยังคงดีไซน์ใหม่ไว้ (พื้นหลังไล่สีเขียว) ไม่ย้อนกลับไปใช้รูปถ่ายเดิม
+  const load = async (retry = true) => {
     try {
       const { initGarden3D } = await import('./garden3d.js');
       const dispose = initGarden3D({ hero, mount });
-      if (!dispose) fallbackToPhoto();
+      if (!dispose) console.warn('[hero-3d] WebGL ไม่พร้อมใช้งานบนเครื่องนี้');
     } catch (err) {
-      console.warn('[hero-3d] disabled:', err);
-      fallbackToPhoto();
+      console.warn('[hero-3d] โหลดไม่สำเร็จ:', err);
+      if (retry) setTimeout(() => load(false), 1500);
     }
-  })();
+  };
+  load();
 }
 
 // ============================================================================
