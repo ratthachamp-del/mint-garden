@@ -88,6 +88,18 @@ function initHero3D() {
 
   // หน้าเว็บเป็นดีไซน์ใหม่เสมอ (คลาส hero-3d-on ใส่ไว้ใน HTML แล้ว)
   // ถ้า 3D ใช้ไม่ได้ ก็ยังคงดีไซน์ใหม่ไว้ (พื้นหลังไล่สีเขียว) ไม่ย้อนกลับไปใช้รูปถ่ายเดิม
+  // ถ้า 3D แสดงไม่ได้จริงๆ ให้โชว์ภาพเกาะสำเร็จรูปแทน (ไม่ใช่รูปถ่ายเดิม)
+  const showStaticIsland = () => {
+    if (mount.querySelector('canvas') || mount.querySelector('.garden-fallback')) return;
+    const img = new Image();
+    img.src = '/garden-island.webp';
+    img.alt = '';
+    img.className = 'garden-fallback';
+    img.decoding = 'async';
+    mount.replaceChildren(img);
+    mount.style.setProperty('--hero3d-intro', '1');
+  };
+
   const load = async (tries = 3) => {
     try {
       const { initGarden3D } = await import('./garden3d.js');
@@ -95,11 +107,14 @@ function initHero3D() {
       if (!dispose) {
         console.warn('[hero-3d] WebGL ไม่พร้อมใช้งานบนเครื่องนี้');
         if (tries > 1) setTimeout(() => load(tries - 1), 2000);
+        else showStaticIsland();
       }
+      else if (!mount.querySelector('canvas')) showStaticIsland();
     } catch (err) {
       console.warn('[hero-3d] โหลดไม่สำเร็จ:', err);
       mount.replaceChildren();
       if (tries > 1) setTimeout(() => load(tries - 1), 1500);
+      else showStaticIsland();
     }
   };
   load();

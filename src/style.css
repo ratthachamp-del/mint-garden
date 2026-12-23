@@ -547,3 +547,21 @@ body {
     transform: none !important;
   }
 }
+
+/* ภาพเกาะสำเร็จรูป (ใช้เมื่อเครื่องแสดง 3D ไม่ได้) */
+.garden-fallback {
+  position: absolute; pointer-events: none; user-select: none;
+  left: 50%; top: 54%; height: 88%; width: auto; max-width: 92%;
+  object-fit: contain; transform: translate(-50%, -50%);
+  animation: island-float 6s ease-in-out infinite;
+}
+@media (min-width: 1024px) {
+  .garden-fallback {
+    left: auto; right: 5vw; top: 7.5rem; height: auto;
+    width: clamp(380px, 36vw, 640px); max-width: none; transform: none;
+    animation-name: island-float-lg;
+  }
+}
+@keyframes island-float { 0%,100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 10px)); } }
+@keyframes island-float-lg { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .garden-fallback { animation: none; } }
