@@ -473,16 +473,15 @@ export function initGarden3D({ hero, mount }) {
     const colRect = col && col.offsetParent ? col.getBoundingClientRect() : null;
     if (colRect && colRect.width > 0) {
       const heroRect = hero.getBoundingClientRect();
-      const cx = (colRect.left + colRect.width / 2 - heroRect.left) / heroRect.width; // 0..1
-      const frac = Math.min(0.42, Math.max(0.26, (colRect.width / heroRect.width) * 1.25));
+      const frac = Math.min(0.42, Math.max(0.26, (colRect.width / heroRect.width) * 1.1));
+      // ไม่ให้ปลายเกาะล้นขอบจอด้านขวา
+      const cx = Math.min((colRect.left + colRect.width / 2 - heroRect.left) / heroRect.width, 0.94 - frac * 0.62); // 0..1 (เผื่อ 0.62 เพราะเกาะหมุนจึงกว้างกว่าฐาน)
       s = Math.min(viewW * frac / 6.8, viewH * 0.54 / 7.6);
       x = (cx - 0.5) * viewW; y = viewH * 0.12;
-    } else if (camera.aspect > 1.15) {
-      s = Math.min(viewW * 0.34 / 6.8, viewH * 0.62 / 7.6);
-      x = viewW * 0.26; y = viewH * 0.1;
     } else {
-      s = Math.min(viewW * 0.95 / 6.8, viewH * 0.5 / 7.6);
-      x = 0; y = viewH * 0.06;
+      // จอเล็ก: ฉากอยู่ในแถบของตัวเองเหนือข้อความ วางเกาะกลางแถบ
+      s = Math.min(viewW * 0.8 / 6.8, viewH * 0.92 / 7.6);
+      x = 0; y = viewH * 0.04;
     }
     world.scale.setScalar(s);
     world.position.set(x, y, 0);

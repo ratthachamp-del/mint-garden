@@ -91,7 +91,7 @@
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-8" aria-label="เมนูหลัก">
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-8" aria-label="เมนูหลัก">
           <a href="#home" class="nav-link active text-sm font-medium text-[#1C2D22] hover:text-[#2E7D32] transition-colors">หน้าแรก</a>
           <a href="#about" class="nav-link text-sm font-medium text-[#4A5D52] hover:text-[#2E7D32] transition-colors">เกี่ยวกับเรา</a>
           <a href="#services" class="nav-link text-sm font-medium text-[#4A5D52] hover:text-[#2E7D32] transition-colors">บริการ</a>
@@ -113,7 +113,7 @@
         </div>
 
         <!-- Mobile Menu Toggle Button -->
-        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-[#1C2D22] hover:bg-[#E8F5E9] focus:outline-none" aria-label="เปิดเมนูบนมือถือ">
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl text-[#1C2D22] hover:bg-[#E8F5E9] focus:outline-none" aria-label="เปิดเมนูบนมือถือ">
           <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -124,7 +124,7 @@
       </div>
 
       <!-- Mobile Navigation Drawer -->
-      <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-2xl border-b border-[#81C784]/20 px-6 py-6 transition-all duration-300 shadow-xl">
+      <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-2xl border-b border-[#81C784]/20 px-6 py-6 transition-all duration-300 shadow-xl">
         <nav class="flex flex-col gap-4">
           <a href="#home" class="mobile-nav-link text-base font-semibold text-[#1C2D22] py-2 border-b border-[#81C784]/15 hover:text-[#2E7D32]">หน้าแรก</a>
           <a href="#about" class="mobile-nav-link text-base font-semibold text-[#4A5D52] py-2 border-b border-[#81C784]/15 hover:text-[#2E7D32]">เกี่ยวกับเรา</a>
@@ -174,17 +174,17 @@
         </div>
 
         <!-- ── 3D Garden Scene (Three.js, โหลดแบบ lazy — ถ้าไม่รองรับ WebGL จะใช้รูปพื้นหลังเดิม) ── -->
-        <div id="hero-3d" class="absolute inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
+        <div id="hero-3d" class="absolute inset-x-0 top-[4.5rem] h-[17rem] sm:h-[20rem] lg:inset-0 lg:top-0 lg:h-auto z-[1] pointer-events-none" aria-hidden="true"></div>
 
         <!-- ── Main Content Container ── -->
-        <div class="relative z-10 site-container w-full pt-28 pb-16 md:py-32 flex flex-col justify-center min-h-[100dvh]">
+        <div class="relative z-10 site-container w-full pt-[21.5rem] sm:pt-[24.5rem] pb-12 lg:py-32 flex flex-col justify-center lg:min-h-[100dvh]">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             
             <!-- ── Left Column: Editorial Headline & Actions (8 cols) ── -->
             <div class="lg:col-span-8 flex flex-col items-start">
               
               <!-- Luxury Sansiri/SCG Prestige Eyebrow Pill -->
-              <div class="hero-fade-item hero-fade-1 inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-[#81C784]/40 bg-white/90 backdrop-blur-md shadow-sm mb-6">
+              <div class="hero-fade-item hero-fade-1 hidden sm:inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-[#81C784]/40 bg-white/90 backdrop-blur-md shadow-sm mb-6">
                 <span class="w-2 h-2 rounded-full bg-[#4CAF50] animate-pulse"></span>
                 <span class="text-xs font-luxury tracking-[0.2em] uppercase text-[#2E7D32] font-semibold">
                   ARCHITECTURAL LANDSCAPE & GARDEN CRAFTSMANSHIP
@@ -192,8 +192,7 @@
               </div>
 
               <!-- Main Editorial Headline in Dark Botanical Slate -->
-              <h1 class="hero-fade-item hero-fade-2 font-serif font-bold tracking-tight text-[#1C2D22] leading-[1.15] mb-6"
-                  style="font-size: clamp(2.3rem, 4.8vw, 4.2rem);">
+              <h1 class="hero-title hero-fade-item hero-fade-2 font-serif font-bold tracking-tight text-[#1C2D22] leading-[1.2] lg:leading-[1.15] mb-4 sm:mb-6">
                 เปลี่ยนพื้นที่บ้านเดี่ยวและคฤหาสน์หรู<br/>
                 <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2E7D32] via-[#4CAF50] to-[#2E7D32]">
                   ให้เป็นสวนทรอปิคอลระดับมาสเตอร์พีซ
@@ -201,21 +200,21 @@
               </h1>
 
               <!-- English Subtitle for High-End Prestige -->
-              <p class="hero-fade-item hero-fade-3 text-[#2E7D32] font-luxury text-sm md:text-base tracking-[0.15em] uppercase mb-5 font-semibold">
+              <p class="hero-fade-item hero-fade-3 hidden md:block text-[#2E7D32] font-luxury text-sm md:text-base tracking-[0.15em] uppercase mb-5 font-semibold">
                 Designed for Distinctive Living · Sansiri & SCG Residence Standard
               </p>
 
               <!-- Description in Thai -->
-              <p class="hero-fade-item hero-fade-4 text-[#4A5D52] text-base md:text-lg leading-relaxed max-w-2xl mb-8 font-normal font-sans">
+              <p class="hero-fade-item hero-fade-4 text-[#4A5D52] text-[15px] md:text-lg leading-relaxed max-w-2xl mb-6 sm:mb-8 font-normal font-sans line-clamp-3 md:line-clamp-none">
                 ยกระดับสุนทรียภาพแห่งการอยู่อาศัย ด้วยบริการรับออกแบบจัดสวนครบวงจร สวนสไตล์โมเดิร์นทรอปิคอลและสวนอังกฤษ ปูหญ้าเทียมเกรดพรีเมียม ปูกระเบื้องภายนอก ปลูกต้นไม้คัดฟอร์มพิเศษ และนวัตกรรมแก้ปัญหาโพรงดินทรุดถาวร โดยทีมงานช่างผู้ประณีต
               </p>
 
               <!-- Large Luxury CTA Buttons -->
-              <div class="hero-fade-item hero-fade-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-10">
+              <div class="hero-fade-item hero-fade-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto mb-6 sm:mb-10">
                 <!-- Primary Large CTA -->
                 <button
                   id="btn-hero-quote"
-                  class="hero-cta-primary group relative inline-flex items-center justify-center gap-3.5 px-8 py-4 sm:py-5 rounded-full font-semibold text-white text-base md:text-lg shadow-xl transition-all duration-300 overflow-hidden"
+                  class="hero-cta-primary group relative inline-flex items-center justify-center gap-3.5 px-6 sm:px-8 py-3.5 sm:py-5 rounded-full font-semibold text-white text-base md:text-lg shadow-xl transition-all duration-300 overflow-hidden"
                   aria-label="ปรึกษาและประเมินราคาจัดสวนฟรี"
                 >
                   <!-- Button Glow Shimmer -->
@@ -235,7 +234,7 @@
                 <!-- Secondary Large Glass CTA -->
                 <a
                   href="#portfolio"
-                  class="hero-cta-glass group inline-flex items-center justify-center gap-2.5 px-8 py-4 sm:py-5 rounded-full font-medium text-[#2E7D32] text-base md:text-lg border border-[#81C784]/50 bg-white/90 hover:bg-white backdrop-blur-md transition-all duration-300 hover:border-[#4CAF50] shadow-md hover:-translate-y-0.5"
+                  class="hero-cta-glass group inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-5 rounded-full font-medium text-[#2E7D32] text-base md:text-lg border border-[#81C784]/50 bg-white/90 hover:bg-white backdrop-blur-md transition-all duration-300 hover:border-[#4CAF50] shadow-md hover:-translate-y-0.5"
                   aria-label="ชมผลงานโครงการจัดสวนที่ผ่านมา"
                 >
                   <svg class="w-5 h-5 text-[#2E7D32] group-hover:text-[#4CAF50] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -246,7 +245,7 @@
               </div>
 
               <!-- Trust Metrics & Accreditations -->
-              <div class="hero-fade-item hero-fade-6 flex flex-wrap items-center gap-4 sm:gap-6 pt-6 border-t border-[#81C784]/25 w-full max-w-2xl">
+              <div class="hero-fade-item hero-fade-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 sm:gap-6 pt-4 sm:pt-6 border-t border-[#81C784]/25 w-full max-w-2xl">
                 <!-- Rating pill -->
                 <div class="flex items-center gap-3">
                   <div class="flex text-amber-500 text-sm">
@@ -337,7 +336,7 @@
         </div>
 
         <!-- ── Minimalist Luxury Scroll Indicator ── -->
-        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 pointer-events-none" aria-hidden="true">
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden lg:flex flex-col items-center gap-2 pointer-events-none" aria-hidden="true">
           <span class="text-[10px] tracking-[0.25em] uppercase text-[#2E7D32] font-luxury font-semibold">EXPLORE</span>
           <div class="w-5 h-8 rounded-full border border-[#81C784]/40 bg-white/80 backdrop-blur-sm flex items-start justify-center p-1.5 shadow-sm">
             <span class="w-1 h-2 rounded-full bg-[#4CAF50] animate-bounce"></span>
@@ -346,7 +345,7 @@
       </section>
 
       <!-- 2. ABOUT US SECTION -->
-      <section id="about" class="py-24 bg-[#F7FBF5] relative overflow-hidden">
+      <section id="about" class="py-16 lg:py-24 bg-[#F7FBF5] relative overflow-hidden">
         <div class="site-container">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <!-- Left Image Collage -->
@@ -441,7 +440,7 @@
       </section>
 
       <!-- 3. SERVICES SECTION — Clean White Botanical Canvas -->
-      <section id="services" class="py-24 bg-[#F7FBF5] text-[#1C2D22] relative">
+      <section id="services" class="py-16 lg:py-24 bg-[#F7FBF5] text-[#1C2D22] relative">
         <div class="site-container">
           <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
@@ -470,12 +469,12 @@
               <h4 class="text-xl font-bold text-[#1C2D22] font-serif">สนใจบริการใด หรือต้องการปรึกษาคุณมิ้นโดยตรง?</h4>
               <p class="text-[#4A5D52] text-sm mt-1">ส่งรูปหน้างานเพื่อประเมินราคาและรับคำแนะนำเบื้องต้นฟรี ไม่มีค่าใช้จ่าย</p>
             </div>
-            <div class="flex items-center gap-3">
-              <a href="tel:0970172072" class="btn-secondary whitespace-nowrap px-6 py-3.5 rounded-full font-semibold text-sm flex items-center gap-2">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <a href="tel:0970172072" class="btn-secondary whitespace-nowrap px-5 sm:px-6 py-3.5 rounded-full font-semibold text-sm flex items-center gap-2">
                 <svg class="w-4 h-4 text-[#2E7D32]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 <span>โทร 097-017-2072</span>
               </a>
-              <button id="btn-services-consult" class="btn-primary whitespace-nowrap px-6 py-3.5 rounded-full font-semibold text-sm">
+              <button id="btn-services-consult" class="btn-primary whitespace-nowrap px-5 sm:px-6 py-3.5 rounded-full font-semibold text-sm">
                 ขอใบเสนอราคาฟรี
               </button>
             </div>
@@ -484,7 +483,7 @@
       </section>
 
       <!-- 4. PORTFOLIO & BEFORE-AFTER SECTION -->
-      <section id="portfolio" class="py-24 bg-white relative">
+      <section id="portfolio" class="py-16 lg:py-24 bg-white relative">
         <div class="site-container">
           <div class="text-center max-w-3xl mx-auto mb-16">
             <div class="inline-flex items-center gap-2 text-[#2E7D32] text-xs font-bold uppercase tracking-widest mb-3">
@@ -588,7 +587,7 @@
       </section>
 
       <!-- 5. REVIEWS SECTION -->
-      <section id="reviews" class="py-24 bg-[#F7FBF5] relative overflow-hidden">
+      <section id="reviews" class="py-16 lg:py-24 bg-[#F7FBF5] relative overflow-hidden">
         <div class="site-container">
           <div class="text-center max-w-3xl mx-auto mb-16">
             <div class="inline-flex items-center gap-2 text-[#2E7D32] text-xs font-bold uppercase tracking-widest mb-3">
@@ -631,7 +630,7 @@
       </section>
 
       <!-- 6. CONTACT & QUOTE SECTION -->
-      <section id="contact" class="py-24 bg-white relative">
+      <section id="contact" class="py-16 lg:py-24 bg-white relative">
         <div class="site-container">
           <div class="text-center max-w-3xl mx-auto mb-16">
             <div class="inline-flex items-center gap-2 text-[#2E7D32] text-xs font-bold uppercase tracking-widest mb-3">
