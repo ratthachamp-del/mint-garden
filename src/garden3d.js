@@ -78,12 +78,22 @@ export function initGarden3D({ hero, mount }) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = window.matchMedia('(max-width: 768px)').matches;
 
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias: !small, alpha: true, powerPreference: 'high-performance' });
-  } catch (e) {
-    return null;
+  // ลองสร้าง WebGL หลายแบบ เผื่อเครื่องที่การ์ดจอ/ไดรเวอร์ไม่รองรับบางตัวเลือก
+  let renderer = null;
+  const attempts = [
+    { antialias: !small, alpha: true, powerPreference: 'high-performance' },
+    { antialias: !small, alpha: true },
+    { antialias: false, alpha: true, powerPreference: 'low-power' },
+  ];
+  for (const opts of attempts) {
+    try {
+      renderer = new THREE.WebGLRenderer(opts);
+      break;
+    } catch (e) {
+      renderer = null;
+    }
   }
+  if (!renderer) return null;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.NeutralToneMapping;
