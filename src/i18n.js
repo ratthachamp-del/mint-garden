@@ -3,9 +3,10 @@
 // ใช้ได้ทั้งกับข้อความในหน้า ข้อความที่สร้างทีหลังด้วย JS (MutationObserver) และ attribute เช่น alt/placeholder
 import { EN } from './i18n-en.js';
 import { ZH } from './i18n-zh.js';
+import { JA } from './i18n-ja.js';
 
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
-const DICT = { en: EN, zh: ZH };
+const DICT = { en: EN, zh: ZH, ja: JA };
 const RULES = {
   en: [
     [/^(\d[\d,]*)\s*ตร\.ม\.$/, (m, n) => `${n} sq.m.`],
@@ -15,8 +16,12 @@ const RULES = {
     [/^(\d[\d,]*)\s*ตร\.ม\.$/, (m, n) => `${n} 平方米`],
     [/^(\d+)\s*วัน$/, (m, n) => `${n} 天`],
   ],
+  ja: [
+    [/^(\d[\d,]*)\s*ตร\.ม\.$/, (m, n) => `${n}㎡`],
+    [/^(\d+)\s*วัน$/, (m, n) => `${n}日間`],
+  ],
 };
-const HTML_LANG = { th: 'th', en: 'en', zh: 'zh-CN' };
+const HTML_LANG = { th: 'th', en: 'en', zh: 'zh-CN', ja: 'ja' };
 const ATTRS = ['alt', 'placeholder', 'aria-label', 'title'];
 const THAI = /[\u0E00-\u0E7F]/;
 
@@ -33,7 +38,13 @@ const META_ZH = {
   ogTitle: 'Mint Supatida 园林设计 | 将普通空间变成梦想花园',
   ogDescription: '一站式庭院服务：英式花园、人造草坪、铺砖、植树和地基塌陷修复，由 Supatida Somkaeo 提供。电话 097-017-2072',
 };
-const METAS = { en: META_EN, zh: META_ZH };
+const META_JA = {
+  title: 'Mint Supatida ガーデンデザイン | 庭のデザイン、イングリッシュガーデン、人工芝、タイル張り、植栽、地盤沈下補修',
+  description: 'Mint Supatida（Supatida Somkaeo）は、イングリッシュガーデン、人工芝、屋外タイル、あらゆる植栽、地盤沈下の補修まで、トータルな庭づくりを提供します。丁寧な施工と誠実な価格。電話 097-017-2072、LINE：supatida_mint',
+  ogTitle: 'Mint Supatida ガーデンデザイン | ありふれた空間を、夢の庭に',
+  ogDescription: 'イングリッシュガーデン、人工芝、タイル張り、植栽、地盤沈下補修までトータルに。Supatida Somkaeo が対応します。電話 097-017-2072',
+};
+const METAS = { en: META_EN, zh: META_ZH, ja: META_JA };
 
 let lang = 'th';
 const origText = new WeakMap(); // text node -> ข้อความไทยต้นฉบับ
@@ -117,7 +128,7 @@ function updateButtons() {
 export function getLang() { return lang; }
 
 export function setLang(next, persist = true) {
-  lang = next === 'en' || next === 'zh' ? next : 'th';
+  lang = ['en', 'zh', 'ja'].includes(next) ? next : 'th';
   walk(document.body);
   setMeta();
   updateButtons();
@@ -128,7 +139,7 @@ export function initI18n() {
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) { /* ignore */ }
   const q = new URLSearchParams(location.search).get('lang');
-  const ok = ['th', 'en', 'zh'];
+  const ok = ['th', 'en', 'zh', 'ja'];
   const start = ok.includes(q) ? q : saved;
 
   document.querySelectorAll('[data-lang-switch]').forEach((b) =>
@@ -152,5 +163,5 @@ export function initI18n() {
   }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ATTRS });
 
   updateButtons();
-  if (start === 'en' || start === 'zh') setLang(start, false);
+  if (start && start !== 'th' && ok.includes(start)) setLang(start, false);
 }

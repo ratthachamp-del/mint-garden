@@ -24,7 +24,7 @@
 
   /* ใช้ Anuphan ตัวเดียวทั้งเว็บ (ฟอนต์ไทยแบบมีหัว อ่านง่าย ดูเป็นมืออาชีพ)
      คงชื่อ --font-serif / --font-luxury ไว้เพื่อให้คลาสเดิมใน HTML ยังใช้ได้ แต่ชี้มาที่ฟอนต์เดียวกัน */
-  --font-sans: 'Anuphan', 'Noto Sans Thai', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Anuphan', 'Noto Sans Thai', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: var(--font-sans);
   --font-luxury: var(--font-sans);
 }
@@ -584,3 +584,14 @@ html[lang="zh-CN"] .hero-title { font-size: clamp(1.7rem, 7vw, 2.6rem); letter-s
 @media (min-width: 1024px) { html[lang="zh-CN"] .hero-title { font-size: clamp(2.1rem, 3.6vw, 3.6rem); } }
 .lang-switch span { cursor: pointer; }
 .lang-switch span:focus-visible { outline: 2px solid #2E7D32; outline-offset: 1px; }
+
+html[lang="ja"] .hero-title { font-size: clamp(1.6rem, 6.6vw, 2.5rem); letter-spacing: 0; }
+@media (min-width: 1024px) { html[lang="ja"] .hero-title { font-size: clamp(2rem, 3.4vw, 3.4rem); } }
+@media (max-width: 479px) { .lang-switch span { padding: 7px 7px; font-size: 11px; } }
+.lang-switch span { white-space: nowrap; }
+
+/* ญี่ปุ่น: ตัวอักษรเยอะ จึงตัดชื่อรองข้างโลโก้ที่จอ <1600px และลดขนาดเมนูเล็กน้อย */
+@media (min-width: 1024px) and (max-width: 1599px) {
+  html[lang="ja"] #site-header a[href="#home"] .text-\[\#2E7D32\] { display: none; }
+  html[lang="ja"] #site-header nav .nav-link { font-size: 13px; }
+}
