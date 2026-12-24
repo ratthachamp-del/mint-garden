@@ -24,7 +24,7 @@
 
   /* ใช้ Anuphan ตัวเดียวทั้งเว็บ (ฟอนต์ไทยแบบมีหัว อ่านง่าย ดูเป็นมืออาชีพ)
      คงชื่อ --font-serif / --font-luxury ไว้เพื่อให้คลาสเดิมใน HTML ยังใช้ได้ แต่ชี้มาที่ฟอนต์เดียวกัน */
-  --font-sans: 'Anuphan', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Anuphan', 'Noto Sans Thai', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: var(--font-sans);
   --font-luxury: var(--font-sans);
 }
@@ -579,3 +579,8 @@ body {
 /* หัวข้อหน้าแรกเวอร์ชันอังกฤษ: ตัวอักษรกว้างกว่าไทย จึงลดขนาดลงเล็กน้อย */
 html[lang="en"] .hero-title { font-size: clamp(1.7rem, 7vw, 2.6rem); }
 @media (min-width: 1024px) { html[lang="en"] .hero-title { font-size: clamp(2.1rem, 3.5vw, 3.5rem); } }
+
+html[lang="zh-CN"] .hero-title { font-size: clamp(1.7rem, 7vw, 2.6rem); letter-spacing: 0; }
+@media (min-width: 1024px) { html[lang="zh-CN"] .hero-title { font-size: clamp(2.1rem, 3.6vw, 3.6rem); } }
+.lang-switch span { cursor: pointer; }
+.lang-switch span:focus-visible { outline: 2px solid #2E7D32; outline-offset: 1px; }

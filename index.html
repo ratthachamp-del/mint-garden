@@ -110,16 +110,14 @@
           <button id="btn-header-quote" class="btn-primary text-xs font-medium px-5 py-2.5 rounded-full shadow-md">
             ขอใบเสนอราคา
           </button>
-          <button type="button" data-lang-switch class="lang-switch" aria-label="Switch language / เปลี่ยนภาษา" aria-pressed="false">
-            <span data-lang="th" class="is-on">TH</span><span data-lang="en">EN</span>
-          </button>
+          <div data-lang-switch class="lang-switch" role="group" aria-label="Language / ภาษา / 语言">
+            <span role="button" tabindex="0" data-lang="th" class="is-on">TH</span><span role="button" tabindex="0" data-lang="en">EN</span><span role="button" tabindex="0" data-lang="zh" lang="zh">中文</span></div>
         </div>
 
         <!-- Mobile: language + Menu Toggle Button -->
         <div class="lg:hidden flex items-center gap-1.5">
-        <button type="button" data-lang-switch class="lang-switch" aria-label="Switch language / เปลี่ยนภาษา" aria-pressed="false">
-            <span data-lang="th" class="is-on">TH</span><span data-lang="en">EN</span>
-          </button>
+        <div data-lang-switch class="lang-switch" role="group" aria-label="Language / ภาษา / 语言">
+            <span role="button" tabindex="0" data-lang="th" class="is-on">TH</span><span role="button" tabindex="0" data-lang="en">EN</span><span role="button" tabindex="0" data-lang="zh" lang="zh">中文</span></div>
         <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl text-[#1C2D22] hover:bg-[#E8F5E9] focus:outline-none" aria-label="เปิดเมนูบนมือถือ">
           <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -186,7 +184,7 @@
 
         <!-- ── Main Content Container ── -->
         <div class="relative z-10 site-container w-full pt-[21.5rem] sm:pt-[24.5rem] pb-12 lg:py-32 flex flex-col justify-center lg:min-h-[100dvh]">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center lg:flex-1">
             
             <!-- ── Left Column: Editorial Headline & Actions (8 cols) ── -->
             <div class="lg:col-span-8 flex flex-col items-start">

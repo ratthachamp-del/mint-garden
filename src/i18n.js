@@ -2,21 +2,38 @@
 // หลักการ: ข้อความต้นฉบับในหน้าเว็บเป็นภาษาไทย → ค้นคำแปลจากพจนานุกรม (i18n-en.js)
 // ใช้ได้ทั้งกับข้อความในหน้า ข้อความที่สร้างทีหลังด้วย JS (MutationObserver) และ attribute เช่น alt/placeholder
 import { EN } from './i18n-en.js';
+import { ZH } from './i18n-zh.js';
 
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
-const RULES = [
-  [/^(\d[\d,]*)\s*ตร\.ม\.$/, (m, n) => `${n} sq.m.`],
-  [/^(\d+)\s*วัน$/, (m, n) => `${n} ${n === '1' ? 'day' : 'days'}`],
-];
+const DICT = { en: EN, zh: ZH };
+const RULES = {
+  en: [
+    [/^(\d[\d,]*)\s*ตร\.ม\.$/, (m, n) => `${n} sq.m.`],
+    [/^(\d+)\s*วัน$/, (m, n) => `${n} ${n === '1' ? 'day' : 'days'}`],
+  ],
+  zh: [
+    [/^(\d[\d,]*)\s*ตร\.ม\.$/, (m, n) => `${n} 平方米`],
+    [/^(\d+)\s*วัน$/, (m, n) => `${n} 天`],
+  ],
+};
+const HTML_LANG = { th: 'th', en: 'en', zh: 'zh-CN' };
 const ATTRS = ['alt', 'placeholder', 'aria-label', 'title'];
 const THAI = /[\u0E00-\u0E7F]/;
 
-const META = {
+const META_EN = {
   title: 'Mint Supatida Landscape Design | Garden Design, English Gardens, Artificial Turf, Tiling, Tree Planting, Soil Subsidence Repair',
   description: 'Mint Supatida (Supatida Somkaeo) offers complete garden design: English gardens, artificial turf, outdoor tiling, tree planting of all kinds and soil-subsidence repair. Meticulous work, honest prices. Call 097-017-2072 or LINE: supatida_mint',
   ogTitle: 'Mint Supatida Landscape Design | Turn an ordinary space into a dream garden',
   ogDescription: 'Complete garden services: English gardens, artificial turf, tiling, tree planting and soil-subsidence repair, by Supatida Somkaeo. Call 097-017-2072',
 };
+
+const META_ZH = {
+  title: 'Mint Supatida 园林设计 | 庭院设计、英式花园、人造草坪、铺砖、植树、地基塌陷修复',
+  description: 'Mint Supatida（Supatida Somkaeo）提供一站式庭院设计：英式花园、人造草坪、户外铺砖、各类树木种植和地基塌陷修复。工艺精细，价格公道。电话 097-017-2072，LINE：supatida_mint',
+  ogTitle: 'Mint Supatida 园林设计 | 将普通空间变成梦想花园',
+  ogDescription: '一站式庭院服务：英式花园、人造草坪、铺砖、植树和地基塌陷修复，由 Supatida Somkaeo 提供。电话 097-017-2072',
+};
+const METAS = { en: META_EN, zh: META_ZH };
 
 let lang = 'th';
 const origText = new WeakMap(); // text node -> ข้อความไทยต้นฉบับ
@@ -25,16 +42,17 @@ const origMeta = {};
 
 function lookup(raw) {
   const key = norm(raw);
-  if (!key || !THAI.test(key)) return null;
-  if (EN[key]) return EN[key];
-  for (const [re, fn] of RULES) if (re.test(key)) return key.replace(re, fn);
+  if (!key || !THAI.test(key) || lang === 'th') return null;
+  const hit = DICT[lang][key];
+  if (hit) return hit;
+  for (const [re, fn] of RULES[lang]) if (re.test(key)) return key.replace(re, fn);
   return null;
 }
 
 function doText(node) {
   const p = node.parentElement;
   if (!p || p.closest('script,style,textarea')) return;
-  if (lang === 'en') {
+  if (lang !== 'th') {
     const orig = origText.has(node) && !THAI.test(node.nodeValue) ? origText.get(node) : node.nodeValue;
     const t = lookup(orig);
     if (t) {
@@ -50,7 +68,7 @@ function doAttrs(el) {
   for (const a of ATTRS) {
     if (!el.hasAttribute(a)) continue;
     const saved = origAttr.get(el) || {};
-    if (lang === 'en') {
+    if (lang !== 'th') {
       const cur = el.getAttribute(a);
       const orig = a in saved && !THAI.test(cur) ? saved[a] : cur;
       const t = lookup(orig);
@@ -80,19 +98,18 @@ function setMeta() {
     const el = document.querySelector(sel);
     if (!el) return;
     if (!(key in origMeta)) origMeta[key] = el.getAttribute(attr);
-    el.setAttribute(attr, lang === 'en' ? META[key] : origMeta[key]);
+    el.setAttribute(attr, lang === 'th' ? origMeta[key] : METAS[lang][key]);
   };
   set('meta[name="description"]', 'content', 'description');
   set('meta[property="og:title"]', 'content', 'ogTitle');
   set('meta[property="og:description"]', 'content', 'ogDescription');
   if (!('title' in origMeta)) origMeta.title = document.title;
-  document.title = lang === 'en' ? META.title : origMeta.title;
-  document.documentElement.lang = lang;
+  document.title = lang === 'th' ? origMeta.title : METAS[lang].title;
+  document.documentElement.lang = HTML_LANG[lang];
 }
 
 function updateButtons() {
   document.querySelectorAll('[data-lang-switch]').forEach((b) => {
-    b.setAttribute('aria-pressed', String(lang === 'en'));
     b.querySelectorAll('[data-lang]').forEach((s) => s.classList.toggle('is-on', s.dataset.lang === lang));
   });
 }
@@ -100,7 +117,7 @@ function updateButtons() {
 export function getLang() { return lang; }
 
 export function setLang(next, persist = true) {
-  lang = next === 'en' ? 'en' : 'th';
+  lang = next === 'en' || next === 'zh' ? next : 'th';
   walk(document.body);
   setMeta();
   updateButtons();
@@ -111,15 +128,23 @@ export function initI18n() {
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) { /* ignore */ }
   const q = new URLSearchParams(location.search).get('lang');
-  const start = q === 'en' || q === 'th' ? q : saved;
+  const ok = ['th', 'en', 'zh'];
+  const start = ok.includes(q) ? q : saved;
 
   document.querySelectorAll('[data-lang-switch]').forEach((b) =>
-    b.addEventListener('click', () => setLang(lang === 'en' ? 'th' : 'en'))
+    b.querySelectorAll('[data-lang]').forEach((seg) =>
+      {
+        seg.addEventListener('click', () => setLang(seg.dataset.lang));
+        seg.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLang(seg.dataset.lang); }
+        });
+      }
+    )
   );
 
   // เนื้อหาที่ JS สร้างทีหลัง (บริการ/ผลงาน/รีวิว/หน้าต่างรายละเอียด) แปลให้อัตโนมัติเมื่ออยู่โหมดอังกฤษ
   new MutationObserver((muts) => {
-    if (lang !== 'en') return;
+    if (lang === 'th') return;
     for (const m of muts) {
       if (m.type === 'attributes') doAttrs(m.target);
       else m.addedNodes.forEach((n) => walk(n));
@@ -127,5 +152,5 @@ export function initI18n() {
   }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ATTRS });
 
   updateButtons();
-  if (start === 'en') setLang('en', false);
+  if (start === 'en' || start === 'zh') setLang(start, false);
 }
