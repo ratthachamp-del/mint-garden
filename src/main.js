@@ -4,6 +4,7 @@ import '@fontsource/anuphan/500.css';
 import '@fontsource/anuphan/600.css';
 import '@fontsource/anuphan/700.css';
 import './style.css';
+import { initI18n } from './i18n.js';
 import { 
   COMPANY_INFO, 
   NAV_LINKS, 
@@ -76,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initQuoteForm();
   initHero3D();
   initBeforeAfter();
+  initI18n();
 });
 
 // ============================================================================

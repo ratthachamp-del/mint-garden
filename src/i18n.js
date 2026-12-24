@@ -1,0 +1,131 @@
+// ระบบสลับภาษา ไทย ⇄ อังกฤษ
+// หลักการ: ข้อความต้นฉบับในหน้าเว็บเป็นภาษาไทย → ค้นคำแปลจากพจนานุกรม (i18n-en.js)
+// ใช้ได้ทั้งกับข้อความในหน้า ข้อความที่สร้างทีหลังด้วย JS (MutationObserver) และ attribute เช่น alt/placeholder
+import { EN } from './i18n-en.js';
+
+const norm = (s) => s.replace(/\s+/g, ' ').trim();
+const RULES = [
+  [/^(\d[\d,]*)\s*ตร\.ม\.$/, (m, n) => `${n} sq.m.`],
+  [/^(\d+)\s*วัน$/, (m, n) => `${n} ${n === '1' ? 'day' : 'days'}`],
+];
+const ATTRS = ['alt', 'placeholder', 'aria-label', 'title'];
+const THAI = /[\u0E00-\u0E7F]/;
+
+const META = {
+  title: 'Mint Supatida Landscape Design | Garden Design, English Gardens, Artificial Turf, Tiling, Tree Planting, Soil Subsidence Repair',
+  description: 'Mint Supatida (Supatida Somkaeo) offers complete garden design: English gardens, artificial turf, outdoor tiling, tree planting of all kinds and soil-subsidence repair. Meticulous work, honest prices. Call 097-017-2072 or LINE: supatida_mint',
+  ogTitle: 'Mint Supatida Landscape Design | Turn an ordinary space into a dream garden',
+  ogDescription: 'Complete garden services: English gardens, artificial turf, tiling, tree planting and soil-subsidence repair, by Supatida Somkaeo. Call 097-017-2072',
+};
+
+let lang = 'th';
+const origText = new WeakMap(); // text node -> ข้อความไทยต้นฉบับ
+const origAttr = new WeakMap(); // element -> { attr: ข้อความไทยต้นฉบับ }
+const origMeta = {};
+
+function lookup(raw) {
+  const key = norm(raw);
+  if (!key || !THAI.test(key)) return null;
+  if (EN[key]) return EN[key];
+  for (const [re, fn] of RULES) if (re.test(key)) return key.replace(re, fn);
+  return null;
+}
+
+function doText(node) {
+  const p = node.parentElement;
+  if (!p || p.closest('script,style,textarea')) return;
+  if (lang === 'en') {
+    const orig = origText.has(node) && !THAI.test(node.nodeValue) ? origText.get(node) : node.nodeValue;
+    const t = lookup(orig);
+    if (t) {
+      origText.set(node, orig);
+      node.nodeValue = orig.match(/^\s*/)[0] + t + orig.match(/\s*$/)[0];
+    }
+  } else if (origText.has(node)) {
+    node.nodeValue = origText.get(node);
+  }
+}
+
+function doAttrs(el) {
+  for (const a of ATTRS) {
+    if (!el.hasAttribute(a)) continue;
+    const saved = origAttr.get(el) || {};
+    if (lang === 'en') {
+      const cur = el.getAttribute(a);
+      const orig = a in saved && !THAI.test(cur) ? saved[a] : cur;
+      const t = lookup(orig);
+      if (t) {
+        saved[a] = orig;
+        origAttr.set(el, saved);
+        if (cur !== t) el.setAttribute(a, t);
+      }
+    } else if (a in saved) {
+      if (el.getAttribute(a) !== saved[a]) el.setAttribute(a, saved[a]);
+    }
+  }
+}
+
+function walk(root) {
+  if (root.nodeType === 3) return doText(root);
+  if (root.nodeType !== 1) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) doText(n);
+  if (root.matches?.('[alt],[placeholder],[aria-label],[title]')) doAttrs(root);
+  root.querySelectorAll('[alt],[placeholder],[aria-label],[title]').forEach(doAttrs);
+}
+
+function setMeta() {
+  const set = (sel, attr, key) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    if (!(key in origMeta)) origMeta[key] = el.getAttribute(attr);
+    el.setAttribute(attr, lang === 'en' ? META[key] : origMeta[key]);
+  };
+  set('meta[name="description"]', 'content', 'description');
+  set('meta[property="og:title"]', 'content', 'ogTitle');
+  set('meta[property="og:description"]', 'content', 'ogDescription');
+  if (!('title' in origMeta)) origMeta.title = document.title;
+  document.title = lang === 'en' ? META.title : origMeta.title;
+  document.documentElement.lang = lang;
+}
+
+function updateButtons() {
+  document.querySelectorAll('[data-lang-switch]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(lang === 'en'));
+    b.querySelectorAll('[data-lang]').forEach((s) => s.classList.toggle('is-on', s.dataset.lang === lang));
+  });
+}
+
+export function getLang() { return lang; }
+
+export function setLang(next, persist = true) {
+  lang = next === 'en' ? 'en' : 'th';
+  walk(document.body);
+  setMeta();
+  updateButtons();
+  if (persist) { try { localStorage.setItem('lang', lang); } catch (e) { /* ignore */ } }
+}
+
+export function initI18n() {
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) { /* ignore */ }
+  const q = new URLSearchParams(location.search).get('lang');
+  const start = q === 'en' || q === 'th' ? q : saved;
+
+  document.querySelectorAll('[data-lang-switch]').forEach((b) =>
+    b.addEventListener('click', () => setLang(lang === 'en' ? 'th' : 'en'))
+  );
+
+  // เนื้อหาที่ JS สร้างทีหลัง (บริการ/ผลงาน/รีวิว/หน้าต่างรายละเอียด) แปลให้อัตโนมัติเมื่ออยู่โหมดอังกฤษ
+  new MutationObserver((muts) => {
+    if (lang !== 'en') return;
+    for (const m of muts) {
+      if (m.type === 'attributes') doAttrs(m.target);
+      else m.addedNodes.forEach((n) => walk(n));
+    }
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ATTRS });
+
+  updateButtons();
+  if (start === 'en') setLang('en', false);
+}

@@ -565,3 +565,17 @@ body {
 @keyframes island-float { 0%,100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 10px)); } }
 @keyframes island-float-lg { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @media (prefers-reduced-motion: reduce) { .garden-fallback { animation: none; } }
+
+/* ปุ่มสลับภาษา TH | EN */
+.lang-switch {
+  display: inline-flex; align-items: center; padding: 3px; border-radius: 9999px;
+  background: rgba(255,255,255,.85); border: 1px solid rgba(129,199,132,.5);
+  box-shadow: 0 1px 2px rgba(0,0,0,.05); font-size: 12px; font-weight: 700; letter-spacing: .04em;
+  line-height: 1; cursor: pointer; backdrop-filter: blur(8px);
+}
+.lang-switch span { padding: 7px 10px; border-radius: 9999px; color: #4A5D52; transition: background .2s, color .2s; }
+.lang-switch span.is-on { background: linear-gradient(135deg,#4CAF50,#2E7D32); color: #fff; }
+.lang-switch:focus-visible { outline: 2px solid #2E7D32; outline-offset: 2px; }
+/* หัวข้อหน้าแรกเวอร์ชันอังกฤษ: ตัวอักษรกว้างกว่าไทย จึงลดขนาดลงเล็กน้อย */
+html[lang="en"] .hero-title { font-size: clamp(1.7rem, 7vw, 2.6rem); }
+@media (min-width: 1024px) { html[lang="en"] .hero-title { font-size: clamp(2.1rem, 3.5vw, 3.5rem); } }
