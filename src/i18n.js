@@ -119,9 +119,25 @@ function setMeta() {
   document.documentElement.lang = HTML_LANG[lang];
 }
 
+const SHORT = { th: 'TH', en: 'EN', zh: '中文', ja: '日本語' };
+
 function updateButtons() {
   document.querySelectorAll('[data-lang-switch]').forEach((b) => {
-    b.querySelectorAll('[data-lang]').forEach((s) => s.classList.toggle('is-on', s.dataset.lang === lang));
+    const cur = b.querySelector('[data-lang-current]');
+    if (cur) cur.textContent = SHORT[lang];
+    b.querySelectorAll('[data-lang]').forEach((o) => {
+      const on = o.dataset.lang === lang;
+      o.classList.toggle('is-on', on);
+      o.setAttribute('aria-selected', String(on));
+    });
+  });
+}
+
+function closeMenus() {
+  document.querySelectorAll('[data-lang-switch]').forEach((b) => {
+    const menu = b.querySelector('.lang-dd-menu');
+    if (menu) menu.hidden = true;
+    b.querySelector('.lang-dd-btn')?.setAttribute('aria-expanded', 'false');
   });
 }
 
@@ -142,16 +158,26 @@ export function initI18n() {
   const ok = ['th', 'en', 'zh', 'ja'];
   const start = ok.includes(q) ? q : saved;
 
-  document.querySelectorAll('[data-lang-switch]').forEach((b) =>
-    b.querySelectorAll('[data-lang]').forEach((seg) =>
-      {
-        seg.addEventListener('click', () => setLang(seg.dataset.lang));
-        seg.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLang(seg.dataset.lang); }
-        });
-      }
-    )
-  );
+  document.querySelectorAll('[data-lang-switch]').forEach((b) => {
+    const btn = b.querySelector('.lang-dd-btn');
+    const menu = b.querySelector('.lang-dd-menu');
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = menu.hidden;
+      closeMenus();
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    b.querySelectorAll('[data-lang]').forEach((o) => {
+      const pick = () => { setLang(o.dataset.lang); closeMenus(); btn.focus(); };
+      o.addEventListener('click', pick);
+      o.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+      });
+    });
+  });
+  document.addEventListener('click', closeMenus);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
 
   // เนื้อหาที่ JS สร้างทีหลัง (บริการ/ผลงาน/รีวิว/หน้าต่างรายละเอียด) แปลให้อัตโนมัติเมื่ออยู่โหมดอังกฤษ
   new MutationObserver((muts) => {

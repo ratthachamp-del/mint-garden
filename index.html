@@ -110,14 +110,34 @@
           <button id="btn-header-quote" class="btn-primary text-xs font-medium px-5 py-2.5 rounded-full shadow-md">
             ขอใบเสนอราคา
           </button>
-          <div data-lang-switch class="lang-switch" role="group" aria-label="Language / ภาษา / 语言 / 言語">
-            <span role="button" tabindex="0" data-lang="th" class="is-on">TH</span><span role="button" tabindex="0" data-lang="en">EN</span><span role="button" tabindex="0" data-lang="zh" lang="zh">中文</span><span role="button" tabindex="0" data-lang="ja" lang="ja">日本語</span></div>
+          <div data-lang-switch class="lang-dd" aria-label="Language / ภาษา / 语言 / 言語">
+            <button type="button" class="lang-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / ภาษา / 语言 / 言語">
+              <span data-lang-current>TH</span>
+              <svg class="lang-dd-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+            </button>
+            <ul class="lang-dd-menu" role="listbox" hidden>
+              <li role="option" tabindex="0" data-lang="th" lang="th">ไทย</li>
+              <li role="option" tabindex="0" data-lang="en" lang="en">English</li>
+              <li role="option" tabindex="0" data-lang="zh" lang="zh">中文</li>
+              <li role="option" tabindex="0" data-lang="ja" lang="ja">日本語</li>
+            </ul>
+          </div>
         </div>
 
         <!-- Mobile: language + Menu Toggle Button -->
         <div class="lg:hidden flex items-center gap-1.5">
-        <div data-lang-switch class="lang-switch" role="group" aria-label="Language / ภาษา / 语言 / 言語">
-            <span role="button" tabindex="0" data-lang="th" class="is-on">TH</span><span role="button" tabindex="0" data-lang="en">EN</span><span role="button" tabindex="0" data-lang="zh" lang="zh">中文</span><span role="button" tabindex="0" data-lang="ja" lang="ja">日本語</span></div>
+        <div data-lang-switch class="lang-dd" aria-label="Language / ภาษา / 语言 / 言語">
+            <button type="button" class="lang-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / ภาษา / 语言 / 言語">
+              <span data-lang-current>TH</span>
+              <svg class="lang-dd-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+            </button>
+            <ul class="lang-dd-menu" role="listbox" hidden>
+              <li role="option" tabindex="0" data-lang="th" lang="th">ไทย</li>
+              <li role="option" tabindex="0" data-lang="en" lang="en">English</li>
+              <li role="option" tabindex="0" data-lang="zh" lang="zh">中文</li>
+              <li role="option" tabindex="0" data-lang="ja" lang="ja">日本語</li>
+            </ul>
+          </div>
         <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl text-[#1C2D22] hover:bg-[#E8F5E9] focus:outline-none" aria-label="เปิดเมนูบนมือถือ">
           <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
